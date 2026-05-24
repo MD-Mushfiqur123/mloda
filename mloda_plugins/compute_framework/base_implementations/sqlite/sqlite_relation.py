@@ -254,7 +254,7 @@ class SqliteRelation:
 
     def append_column(self, name: str, values: list[Any]) -> "SqliteRelation":
         """Return a new relation with an additional column appended positionally."""
-        if name in self.columns:
+        if name.casefold() in {c.casefold() for c in self.columns}:
             raise ValueError(f"Column {name!r} already exists in the relation")
         new_col_rel = SqliteRelation.from_dict(self._connection, {name: values})
         rn = pick_helper_column_name(taken=set(self.columns) | {name})
